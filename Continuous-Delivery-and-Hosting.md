@@ -95,3 +95,38 @@ Enter the MySQL container
 `docker exec -it db /bin/sh`
 Log in to the MySQL CLI.
 `mysql -u root -p${rootpassword}`
+
+## Environment Variables
+
+### AWS Elastic Beanstalk Environment Variables/Secrets
+WARNING: If changing any env vars/secrets in Elastic Beanstalk, make sure you check for corresponding Github values below and update them.
+
+#### Variables
+- API_DOMAIN - DNS name of the API.
+- API_PORT - Port the API runs on (BEHIND the proxy).
+- CLIENT_DOMAIN - DNS name of the client.
+- DATA_VOLUME_ID - ID of the EBS volume used for storing the database.
+- MYSQL_DATABASE - Name of the MySQL database.
+- MYSQL_IMAGE - Docker image used for MySQL (must be ARM compatible)
+- MYSQL_USER - Username for the app and migrations to modify the database.
+- RAWG_URL - URL to the RAWG.io api.
+The following three are ARNs of the secrets used by the ELB hooks to retrieve their values on deployment.
+- JWT_SECRET_ARN
+- MYSQL_PASS_ARN
+- RAWG_API_TOKEN_ARN
+
+#### Secrets
+- games-not-palayed-rawg-api-token - RAWG.io API Token.
+- games-not-played-mysql-worker-password - Password to the MySQL user used by the app/migrations.
+- games-not-played-jwt-secret - Secret value for signing JWT tokens in the API.
+
+### Github Actions Environment Variables/Secrets
+WARNING: These vars/secrets are all copies of what's in AWS Elastic Beanstalk/AWS Secret Manager. You need to make any changes in both Github and AWS.
+
+#### Variables
+- API_DOMAIN - DNS name of the API to run migrations against.
+- MYSQL_NAME - Name of the database schema in MySQL.
+- MYSQL_USER - Name of the worker user in MySQL.
+
+#### Secrets
+- MYSQL_USER_PASSWORD - Password to access the database and run migrations.
