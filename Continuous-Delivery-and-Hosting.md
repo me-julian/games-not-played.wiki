@@ -28,3 +28,19 @@ This project is setup for basic continuous delivery to deploy into an AWS Elasti
     4. Run ELB postdeploy hooks
     - Validate/Request SSL Certificate
     - Enable HTTPS proxy server with up-to-date certs, restart Nginx
+
+## Amazon Web Services
+
+### Elastic Beanstalk
+
+#### Mounting the EBS Volume to the EC2 Instance
+
+The first predeploy hook attaches and mounts the database data EBS volume to the instance.
+
+Working with the volume should be left to the automated script, as there are only minor safeguards in place for unexpected states.
+
+If the volume is already attached on deployment it's assumed that nothing else need be done and the script ends. Checking to create a filesystem on the volume and mount the device is only done if the volume is newly attached.
+
+Similarly, it is expected that the volume should never be attached to a different instance, and the script will exit early if it is.
+
+Note: AWS creates /dev/sdh as a symlink to another device (something like /dev/nvme0n1). Because of this, calling mount while already mounted will error as it believes the directory is mounted to different device. As such the mount command is wrapped in a conditional, just in case.
