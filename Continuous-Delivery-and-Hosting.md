@@ -1,4 +1,6 @@
-This project is setup for basic continuous delivery to deploy into an AWS Elastic Beanstalk application environment.
+Here you'll find information on how the continuous delivery and hosting works and how to use it.
+
+If you want more information on how to configure and set up the infrastructure that makes this possible, see [[Setting Up The Infrastructure for Continuous Delivery]].
 
 #### Overview of the CD automation workflow
 1. Changes are pushed to the repository
@@ -27,10 +29,6 @@ This project is setup for basic continuous delivery to deploy into an AWS Elasti
     4. Run ELB postdeploy hooks
     - Validate/Request SSL Certificate
     - Enable HTTPS proxy server with up-to-date certs, restart Nginx
-
-## Github Actions
-### Setting up AWS IAM roles for Github Actions
-Setup an AWS OpenID Identity Provider to give access to Github. [See Docs](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services)
 
 ## Amazon Web Services
 ### Elastic Beanstalk
