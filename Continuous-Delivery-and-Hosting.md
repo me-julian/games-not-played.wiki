@@ -68,3 +68,24 @@ Finally the script will create a scheduled cron job to renew any expiring certs 
 If you're deploying with a fresh instance and view the logs on requesting the ssl certificate you may see this warning:  
 `getssl: api.gamesnotplayed.mejulian.dev - rsa certificate obtained but certificate on server is different from the new certificate`  
 This is because getssl checks whether the server is now using that certificate and we haven't run the enable-https-server.sh postdeploy script to start our https server using the certificate.
+
+### Servicing the EC2 Instance
+
+If you SSH into the EC2 instance, here are some useful directories to know.
+
+`/var/app/current` - Where ELB deploys the app's docker-compose.yml and .env file.  
+Note that while predeploy hooks are running the latest version will be in `/var/app/staging`.  
+`/etc/nginx` - Nginx configuration.  
+`/root/.getssl` - GetSSL configuration.  
+`/dev/sdh` - Database's EBS Volume device. Note that this is actually a symlink to a device ELB makes, something like `/dev/nvme0n1`.  
+`/data` - Mount point for the Database's EBS Volume.  
+
+#### Accessing the MySQL Database
+Go to the app location.
+`ls /var/app/current`
+Find the MySQL root password. It should be generated when the container is created, found in the logs.
+`docker compose logs`
+Enter the MySQL container
+`docker exec -it db /bin/sh`
+Log in to the MySQL CLI.
+`mysql -u root -p${rootpassword}`
