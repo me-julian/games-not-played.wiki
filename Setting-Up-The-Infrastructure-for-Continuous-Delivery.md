@@ -17,6 +17,10 @@
 
 
 ## AWS
+
+### EC2/EBS
+You'll need to create the database volume manually. This app currently uses a 10gb gp3 type EBS volume with default/minimum IOPS/Throughput settings. If you ever create a new volume, make sure to update the DATA_VOLUME_ID environment variable in Elastic Beanstalk.
+
 ### VPC
 Using the default VPC when you set up Elastic Beanstalk should be fine. However, you'll need to create a security group for your EC2 instance (app) in order to open ports to the internet.
 
