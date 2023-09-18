@@ -44,3 +44,27 @@ If the volume is already attached on deployment it's assumed that nothing else n
 Similarly, it is expected that the volume should never be attached to a different instance, and the script will exit early if it is.
 
 Note: AWS creates /dev/sdh as a symlink to another device (something like /dev/nvme0n1). Because of this, calling mount while already mounted will error as it believes the directory is mounted to different device. As such the mount command is wrapped in a conditional, just in case.
+
+### Nginx Proxy
+
+Elastic Beanstalk uses an Nginx proxy server for the app.
+
+In elastic-beanstalk/.platform/nginx is the configuration. Some of this configuration must be populated by hooks.
+
+By default, the server only accepts connections on port 80 for the SSL certification ACME challenge and redirects all other traffic to the actual https protected proxy on port 443.
+
+However, this https proxy is not initially enabled. Once the app is initially deployed and ELB has started the Nginx server, a postdeploy hook runs GetSSL to request the SSL certificate from Let's Encrypt if it's not present or expiring automatically. Afterwards, the Nginx config is populated with a snippet containing the https proxy server using the SSL certs and Nginx is restarted.
+
+#### SSL Certification
+
+[GetSSL](https://github.com/srvrco/getssl) is used to request free SSL certificates from [Let's Encrypt.](https://letsencrypt.org/)
+
+GetSSL is run as a postdeploy script as it requires access to /.well-known/acme-challenge on port 80 for the ACME challenge to certify domain ownership.
+
+The script will automatically download and install GetSSL. It then uses it to generate default config files for the SSL certification and request, then populates them with the correct information. It then checks for existing SSL certificates according to the configuration and if they are expired, near expiry or non-existent will make the request. Finally, it sets up a cron job to automatically renew any expiring certs every Sunday.
+
+Finally the script will create a scheduled cron job to renew any expiring certs and restart Nginx every Sunday. By default this will renew any cert expiring within 30 days.
+
+If you're deploying with a fresh instance and view the logs on requesting the ssl certificate you may see this warning:
+`getssl: api.gamesnotplayed.mejulian.dev - rsa certificate obtained but certificate on server is different from the new certificate`
+This is because getssl checks whether the server is now using that certificate and we haven't run the enable-https-server.sh postdeploy script to start our https server using the certificate.
