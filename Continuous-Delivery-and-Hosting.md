@@ -28,10 +28,12 @@ This project is setup for basic continuous delivery to deploy into an AWS Elasti
     - Validate/Request SSL Certificate
     - Enable HTTPS proxy server with up-to-date certs, restart Nginx
 
+## Github Actions
+### Setting up AWS IAM roles for Github Actions
+Setup an AWS OpenID Identity Provider to give access to Github. [See Docs](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services)
+
 ## Amazon Web Services
-
 ### Elastic Beanstalk
-
 #### Mounting the EBS Volume to the EC2 Instance
 The first predeploy hook attaches and mounts the database data EBS volume to the instance.
 
