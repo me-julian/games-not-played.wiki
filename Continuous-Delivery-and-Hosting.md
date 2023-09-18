@@ -109,8 +109,9 @@ WARNING: If changing any env vars/secrets in Elastic Beanstalk, make sure you ch
 - MYSQL_DATABASE - Name of the MySQL database.
 - MYSQL_IMAGE - Docker image used for MySQL (must be ARM compatible)
 - MYSQL_USER - Username for the app and migrations to modify the database.
-- RAWG_URL - URL to the RAWG.io api.
-The following three are ARNs of the secrets used by the ELB hooks to retrieve their values on deployment.
+- RAWG_URL - URL to the RAWG.io api.  
+  
+The following three are ARNs used to retrieve secret values on deployment.
 - JWT_SECRET_ARN
 - MYSQL_PASS_ARN
 - RAWG_API_TOKEN_ARN
