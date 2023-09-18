@@ -59,12 +59,12 @@ However, this https proxy is not initially enabled. Once the app is initially de
 
 [GetSSL](https://github.com/srvrco/getssl) is used to request free SSL certificates from [Let's Encrypt.](https://letsencrypt.org/)
 
-GetSSL is run as a postdeploy script as it requires access to /.well-known/acme-challenge on port 80 for the ACME challenge to certify domain ownership.
+GetSSL is run as a postdeploy script as it requires access to /.well-known/acme-challenge on port 80 to certify domain ownership.
 
 The script will automatically download and install GetSSL. It then uses it to generate default config files for the SSL certification and request, then populates them with the correct information. It then checks for existing SSL certificates according to the configuration and if they are expired, near expiry or non-existent will make the request. Finally, it sets up a cron job to automatically renew any expiring certs every Sunday.
 
 Finally the script will create a scheduled cron job to renew any expiring certs and restart Nginx every Sunday. By default this will renew any cert expiring within 30 days.
 
-If you're deploying with a fresh instance and view the logs on requesting the ssl certificate you may see this warning:
-`getssl: api.gamesnotplayed.mejulian.dev - rsa certificate obtained but certificate on server is different from the new certificate`
+If you're deploying with a fresh instance and view the logs on requesting the ssl certificate you may see this warning:  
+`getssl: api.gamesnotplayed.mejulian.dev - rsa certificate obtained but certificate on server is different from the new certificate`  
 This is because getssl checks whether the server is now using that certificate and we haven't run the enable-https-server.sh postdeploy script to start our https server using the certificate.
