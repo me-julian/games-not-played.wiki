@@ -2,7 +2,7 @@
 - [Github Actions](https://docs.github.com/en/actions)  
 
 **Amazon Web Services**  
-- [Elastic Beanstalk](https://docs.aws.amazon.com/elastic-beanstalk/) (EB/ELB)  
+- [Elastic Beanstalk](https://docs.aws.amazon.com/elastic-beanstalk/) (EB)  
     Services managed by Elastic Beanstalk:
     - [Elastic Compute Cloud](https://docs.aws.amazon.com/ec2/) (EC2)
     - [Simple Storage Service](https://docs.aws.amazon.com/s3/) (S3)
@@ -34,7 +34,7 @@ The app mostly uses defaults created through the Environment creation wizard in 
 - **Platform Software Environment Properties**: Can be left blank at this stage, but [[ see here | Continuous Delivery and Hosting#Environment Variables ]]
 
 #### Availability Zones
-Availability zones allow the app to be hosted in one of a number of "zones" within the same region. By default ELB will seem to choose one by random.
+Availability zones allow the app to be hosted in one of a number of "zones" within the same region. By default EB will seem to choose one by random.
 
 Due to Elastic Block Storage volumes being locked to one availability zone, we force the app to deploy to the same availability zone in the ebextensions configuration. Note that this is a compromise for simplicity as our app has no backup if the chosen zone goes down.
 
