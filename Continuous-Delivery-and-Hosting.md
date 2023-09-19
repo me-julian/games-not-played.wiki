@@ -41,7 +41,7 @@ If the volume is already attached on deployment it's assumed that nothing else n
 
 Similarly, it is expected that the volume should never be attached to a different instance, and the script will exit early if it is.
 
-Note: AWS creates /dev/sdh as a symlink to another device (something like /dev/nvme0n1). Because of this, calling mount while already mounted will error as it believes the directory is mounted to different device. As such the mount command is wrapped in a conditional, just in case.
+Note: AWS creates `/dev/sdh` as a symlink to another device (something like `/dev/nvme0n1`). Because of this, calling mount while already mounted will error as it believes the directory is mounted to different device. As such the mount command is wrapped in a conditional, just in case.
 
 #### Passing Secrets to the Elastic Beanstalk App
 ELB has no built-in support for AWS Secret Manager.
@@ -55,7 +55,7 @@ For each secret the ELB EC2 role needs the secretsmanger:GetSecretValue permissi
 ### Nginx Proxy
 Elastic Beanstalk uses an Nginx proxy server for the app.
 
-In elastic-beanstalk/.platform/nginx is the configuration. Some of this configuration must be populated by hooks.
+In `elastic-beanstalk/.platform/nginx` is the configuration. Some of this configuration must be populated by hooks.
 
 By default, the server only accepts connections on port 80 for the SSL certification ACME challenge and redirects all other traffic to the actual https protected proxy on port 443.
 
@@ -64,7 +64,7 @@ However, this https proxy is not initially enabled. Once the app is initially de
 #### SSL Certification
 [GetSSL](https://github.com/srvrco/getssl) is used to request free SSL certificates from [Let's Encrypt.](https://letsencrypt.org/)
 
-GetSSL is run as a postdeploy script as it requires access to /.well-known/acme-challenge on port 80 to certify domain ownership.
+GetSSL is run as a postdeploy script as it requires access to `/.well-known/acme-challenge` on port 80 to certify domain ownership.
 
 The script will automatically download and install GetSSL. It then uses it to generate default config files for the SSL certification and request, then populates them with the correct information. It then checks for existing SSL certificates according to the configuration and if they are expired, near expiry or non-existent will make the request. Finally, it sets up a cron job to automatically renew any expiring certs every Sunday.
 
