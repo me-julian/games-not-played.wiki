@@ -30,6 +30,26 @@ If you want more information on how to configure and set up the infrastructure t
     - Validate/Request SSL Certificate
     - Enable HTTPS proxy server with up-to-date certs, restart Nginx
 
+## Initializing or Rebuilding the App
+Elastic Beanstalk will take care of updating the app when you push a new version through Github Actions. It will also rebuild the app on changing configuration such as environment variables.
+
+However, you may come across some of these situations:
+- **You're deploying the app for the first time.**
+- Github Actions deployment failing due to breaking changes in the app configuration.
+- Elastic Beanstalk's deployment fails and it reverts to a previous version.
+- Changes of certain ELB environment variables or secrets.
+- You need to update the Platform version.
+- You want to rebuild the environment/EC2 instance for some other reason.
+
+In any of these situations you may need or want to manually update the app with the latest package so your app is up to date and Github Actions will work properly.
+
+1. The first step will be to push your changes to the repo or run the **Build client and server source** workflow in Github Actions.
+2. Once you've built the version of the app you need to deploy, go to that run in Github Actions and download **api-package** from the artifacts section at the bottom.
+3. Extract **api-package.zip** in order to gain access to **games-not-played-api.zip** inside. Keep this file zipped.
+4. Go to the Elastic Beanstalk environment and select **Upload and deploy**.
+5. Upload **games-not-played-api.zip** and apply a label. The convention is "games-not-played-YYYY-MM-DD-hh-mm-ss".
+6. Hopefully Elastic Beanstalk is able to deploy your app successfully and you can run the full **Build and Deploy** workflow in Github Actions if needed, e.g. for database migrations.
+
 ## Amazon Web Services
 ### Elastic Beanstalk
 #### Mounting the EBS Volume to the EC2 Instance
