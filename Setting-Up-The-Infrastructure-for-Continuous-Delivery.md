@@ -17,6 +17,24 @@
 
 
 ## AWS
+### Elastic Beanstalk
+#### Application Configuration
+The app mostly uses defaults created through the Application creation wizard in AWS.
+
+- Environment Tier: Web server environment
+- Platform: Managed; Docker.
+- Platform Branch: Docker running on 64bit Amazon Linux 2023
+- Platform Version: 4.0.*
+- Configuration Presets: Single instance (free tier eligible)
+- Service Access: Create and use new service role + EC2 instance profile and ed25519 key pair
+- VPC: Default ( _ )
+- Database: None
+- Instance metadata service (IMDS): IMDSv1 Deactivated; Accept default security groups but remember to create the custom one in [VPC](#VPC) later
+- Capacity: Single instance; On-Demand instance; arm64 Architecture; t4g.micro Instance type
+- Health reporting: Basic
+- Managed platform updates: Deactivated
+- Platform Software: Nginx Proxy server; Log streaming deactivated
+- Platform Software Environment Properties: Can be left blank at this stage, but [[ see here | Continuous Delivery and Hosting#Environment Variables ]]
 
 ### EC2/EBS
 You'll need to create the database volume manually. This app currently uses a 10gb gp3 type EBS volume with default/minimum IOPS/Throughput settings. If you ever create a new volume, make sure to update the DATA_VOLUME_ID environment variable in Elastic Beanstalk.
