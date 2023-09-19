@@ -85,14 +85,14 @@ Note that while predeploy hooks are running the latest version will be in `/var/
 `/data` - Mount point for the Database's EBS Volume.  
 
 #### Accessing the MySQL Database
-Go to the app location.
-`ls /var/app/current`
-Find the MySQL root password. It should be generated when the container is created, found in the logs.
-`docker compose logs`
-Enter the MySQL container
-`docker exec -it db /bin/sh`
-Log in to the MySQL CLI.
-`mysql -u root -p${rootpassword}`
+Go to the app location.  
+`ls /var/app/current`  
+Find the MySQL root password. It should be generated when the container is created, found in the logs.  
+`docker compose logs`  
+Enter the MySQL container.  
+`docker exec -it db /bin/sh`  
+Log in to the MySQL CLI.  
+`mysql -u root -p${rootpassword}`  
 
 ## Environment Variables
 
