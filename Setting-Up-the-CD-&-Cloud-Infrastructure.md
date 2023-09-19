@@ -86,7 +86,7 @@ Custom Policies to create and add:
 1. **ElasticContainerRegistryAutomation** - Gives general access to ECR so it can push the app image.
 
 #### Elastic Beanstalk EC2 Service Role
-The EC2 Service Role should be pre-generated on going through the Elastic Beanstalk app creation wizard. However, there are some custom permissions we need to assign it.
+The EC2 Service Role should be pre-generated on going through the Elastic Beanstalk environment creation wizard. However, there are some custom permissions we need to assign it.
 
 Pre-Assigned Policies:
 
