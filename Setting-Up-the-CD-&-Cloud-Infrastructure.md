@@ -13,9 +13,6 @@
 - [Secrets Manager](https://docs.aws.amazon.com/secretsmanager/)
 - [Identity and Access Management](https://docs.aws.amazon.com/iam/) (IAM)
 
-## Github Actions
-
-
 ## AWS
 ### Elastic Beanstalk
 #### Environment Configuration
