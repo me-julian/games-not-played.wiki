@@ -8,20 +8,20 @@ If you want more information on how to configure and set up the infrastructure t
     1. Build Job
     - Apply versioning based on current date and time
     - Build the app code
-    - Package the AWS Elastic Beanstalk config files
+    - Package the EB application including EB config and static client files
     - Package database migrations
-    - Build and the app code into an image in AWS Elastic Container Registry
+    - Build the api code into an image in AWS Elastic Container Registry
     2. Deploy Job
     - Retrieve packages from the Build job
     - Run migrations against the database in AWS
-    - Deploy app config package to AWS Elastic Beanstalk
+    - Deploy the EB app package to AWS Elastic Beanstalk
         - Upload config to AWS S3 Storage
         - Create and start attempted deployment of new version
 3. AWS Elastic Beanstalk Deployment
-    1. Extract new config package into staging directory on the app's EC2 instance
+    1. Extract new app package into staging directory on the app's EC2 instance
     2. Run EB predeploy hooks
     - Mount Elastic Block Storage database volume to the instance
-    - Update Nginx config files with environment variables and copy to correct directories
+    - Update Nginx config files with environment variables, copy that and static web files to correct directories
     - Retrieve secrets from AWS Secret Manager and append to app .env file
     3. Deploy app 
     - Extract app into deployment directory and start docker compose
@@ -43,12 +43,12 @@ However, you may come across some of these situations:
 
 In any of these situations you may need or want to manually update the app with the latest package so your app is up to date and Github Actions will work properly.
 
-1. The first step will be to push your changes to the repo or run the **Build client and server source** workflow in Github Actions.
-2. Once you've built the version of the app you need to deploy, go to that run in Github Actions and download **api-package** from the artifacts section at the bottom.
-3. Extract **api-package.zip** in order to gain access to **games-not-played-api.zip** inside. Keep this file zipped.
+1. The first step will be to push your changes to the repo or run the **Build latest app version** workflow in Github Actions.
+2. Once you've built the version of the app you need to deploy, go to that run in Github Actions and download **eb-app-package** from the artifacts section at the bottom.
+3. Extract **eb-app-package.zip** in order to gain access to **games-not-played.zip** inside. Keep this file zipped.
 4. Go to the Elastic Beanstalk environment and select **Upload and deploy**.
-5. Upload **games-not-played-api.zip** and apply a label. The convention is "games-not-played-YYYY-MM-DD-hh-mm-ss".
-6. Hopefully Elastic Beanstalk is able to deploy your app successfully and you can run the full **Build and Deploy** workflow in Github Actions if needed, e.g. for database migrations.
+5. Upload **games-not-played.zip** and apply a label. The convention is "games-not-played-YYYY-MM-DD-HH-mm-ss".
+6. Hopefully EB is able to deploy your app successfully and you can run the full **Build and Deploy** workflow in Github Actions if needed, e.g. for database migrations.
 
 ## Amazon Web Services
 ### Elastic Beanstalk
@@ -72,14 +72,16 @@ The .env file appended to is in `/var/app/staging` as in predeploy we haven't mo
 
 For each secret the EB EC2 role needs the secretsmanger:GetSecretValue permission.
 
-### Nginx Proxy
-Elastic Beanstalk uses an Nginx proxy server for the app.
+### Nginx
+Elastic Beanstalk uses Nginx to serve the api and app.
 
 In `elastic-beanstalk/.platform/nginx` is the configuration. Some of this configuration must be populated by hooks.
 
 By default, the server only accepts connections on port 80 for the SSL certification ACME challenge and redirects all other traffic to the actual https protected proxy on port 443.
 
-However, this https proxy is not initially enabled. Once the app is initially deployed and EB has started the Nginx server, a postdeploy hook runs GetSSL to request the SSL certificate from Let's Encrypt if it's not present or expiring automatically. Afterwards, the Nginx config is populated with a snippet containing the https proxy server using the SSL certs and Nginx is restarted.
+However, this https proxy is not initially enabled. Once the app is initially deployed and EB has started the Nginx server, a postdeploy hook runs GetSSL to request the SSL certificate from Let's Encrypt if it's not present or expiring automatically. Afterwards, the Nginx config is populated with a snippet containing the https server using the SSL certs and Nginx is restarted.
+
+The https server itself has two components. All traffic starting with `/api` will be directed by proxy to the API. All other traffic will be directed to the main index.html, at which point React Router takes over resolving the rest of the url.
 
 #### SSL Certification
 [GetSSL](https://github.com/srvrco/getssl) is used to request free SSL certificates from [Let's Encrypt.](https://letsencrypt.org/)
@@ -91,7 +93,7 @@ The script will automatically download and install GetSSL. It then uses it to ge
 Finally the script will create a scheduled cron job to renew any expiring certs and restart Nginx every Sunday. By default this will renew any cert expiring within 30 days.
 
 If you're deploying with a fresh instance and view the logs on requesting the ssl certificate you may see this warning:  
-`getssl: api.gamesnotplayed.mejulian.dev - rsa certificate obtained but certificate on server is different from the new certificate`  
+`getssl: gamesnotplayed.mejulian.dev - rsa certificate obtained but certificate on server is different from the new certificate`  
 This is because getssl checks whether the server is now using that certificate and we haven't run the enable-https-server.sh postdeploy script to start our https server using the certificate.
 
 ### Servicing the EC2 Instance
@@ -99,6 +101,7 @@ If you SSH into the EC2 instance, here are some useful directories to know.
 
 `/var/app/current` - Where EB deploys the app's docker-compose.yml and .env file.  
 Note that while predeploy hooks are running the latest version will be in `/var/app/staging`.  
+`/www/gamesnotplayed.mejulian.dev` - Location of the ACME challenge and static web files.  
 `/etc/nginx` - Nginx configuration.  
 `/root/.getssl` - GetSSL configuration.  
 `/dev/sdh` - Database's EBS Volume device. Note that this is actually a symlink to a device EB makes, something like `/dev/nvme0n1`.  
@@ -120,9 +123,7 @@ Log in to the MySQL CLI.
 WARNING: If changing any env vars/secrets in Elastic Beanstalk, make sure you check for corresponding Github values below and update them.
 
 #### Variables
-- API_DOMAIN - DNS name of the API.
-- API_PORT - Port the API runs on (BEHIND the proxy).
-- CLIENT_DOMAIN - DNS name of the client.
+- APP_DOMAIN - DNS name of the app.
 - DATA_VOLUME_ID - ID of the EBS volume used for storing the database.
 - MYSQL_DATABASE - Name of the MySQL database.
 - MYSQL_IMAGE - Docker image used for MySQL (must be ARM compatible)
@@ -143,7 +144,7 @@ The following three are ARNs used to retrieve secret values on deployment.
 WARNING: These vars/secrets are all copies of what's in AWS Elastic Beanstalk/AWS Secret Manager. You need to make any changes in both Github and AWS.
 
 #### Variables
-- API_DOMAIN - DNS name of the API to run migrations against.
+- APP_DOMAIN - DNS name of app to run migrations against.
 - MYSQL_NAME - Name of the database schema in MySQL.
 - MYSQL_USER - Name of the worker user in MySQL.
 
