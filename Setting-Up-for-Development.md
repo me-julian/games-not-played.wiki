@@ -12,13 +12,6 @@ Windows users should also ensure [WSL2](https://docs.docker.com/desktop/windows/
 
 More info on ensuring your Docker installation is compatible with VS Code dev containers can be found [here](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
 
-## Continuous Delivery
-As this app and repo are set up for CD, you should be aware of the basic setup and processes that will occur when pushing changes.
-
-If the cloud infrastructure for the app isn't set up, you'll need to follow the instructions in [[Setting Up the CD & Cloud Infrastructure]] to configure it first.
-
-Even if the infrastructure is available, you should be aware of the state of the Elastic Beanstalk application and its configuration. Familiarize yourself with [[Continuous Delivery and Hosting]].
-
 ## Configuring the development environment
 1. Ensure you've installed the above prerequisites and your form of Docker is running.
 
@@ -37,6 +30,13 @@ Upon connecting to your dev container, it will start up a development MySQL data
 5. Use `CTRL+SHIFT+P` and select `Tasks: Run Task`, `Dev` to start the client and api. You're now ready to start developing.
 
 6. Connect to the app on your host machine at _localhost:5173_.
+
+## Pushing Commits & Continuous Delivery
+As this app and repo are set up for CD, you should be aware of the basic setup and processes that will occur when pushing to the repo.
+
+If the cloud infrastructure for the app isn't set up, you'll need to follow the instructions in [[Setting Up the CD & Cloud Infrastructure]] to configure it first.
+
+Even if the infrastructure is available, you should be aware of the state of the Elastic Beanstalk application and its configuration. Familiarize yourself with [[Continuous Delivery and Hosting]].
 
 ## Working with your development database
 This project uses database migrations and these must be run to get the database into a usable state.
