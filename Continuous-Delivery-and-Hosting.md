@@ -19,14 +19,14 @@ If you want more information on how to configure and set up the infrastructure t
         - Create and start attempted deployment of new version
 3. AWS Elastic Beanstalk Deployment
     1. Extract new config package into staging directory on the app's EC2 instance
-    2. Run ELB predeploy hooks
+    2. Run EB predeploy hooks
     - Mount Elastic Block Storage database volume to the instance
     - Update Nginx config files with environment variables and copy to correct directories
     - Retrieve secrets from AWS Secret Manager and append to app .env file
     3. Deploy app 
     - Extract app into deployment directory and start docker compose
     - Start Nginx server for SSL ACME challenge
-    4. Run ELB postdeploy hooks
+    4. Run EB postdeploy hooks
     - Validate/Request SSL Certificate
     - Enable HTTPS proxy server with up-to-date certs, restart Nginx
 
@@ -37,7 +37,7 @@ However, you may come across some of these situations:
 - **You're deploying the app for the first time.**
 - Github Actions deployment failing due to breaking changes in the app configuration.
 - Elastic Beanstalk's deployment fails and it reverts to a previous version.
-- Changes of certain ELB environment variables or secrets.
+- Changes of certain EB environment variables or secrets.
 - You need to update the Platform version.
 - You want to rebuild the environment/EC2 instance for some other reason.
 
@@ -64,13 +64,13 @@ Similarly, it is expected that the volume should never be attached to a differen
 Note: AWS creates `/dev/sdh` as a symlink to another device (something like `/dev/nvme0n1`). Because of this, calling mount while already mounted will error as it believes the directory is mounted to different device. As such the mount command is wrapped in a conditional, just in case.
 
 #### Passing Secrets to the Elastic Beanstalk App
-ELB has no built-in support for AWS Secret Manager.
+EB has no built-in support for AWS Secret Manager.
 
-In both the regular ELB platform hooks and confighooks is a predeploy script to retrieve secrets. The confighook will run when others won't, like when environment variables are changed in ELB. This script uses AWS Environment Variables of the desired secret's ARN to retrieve them and append it to the app's .env file.
+In both the regular EB platform hooks and confighooks is a predeploy script to retrieve secrets. The confighook will run when others won't, like when environment variables are changed in EB. This script uses AWS Environment Variables of the desired secret's ARN to retrieve them and append it to the app's .env file.
 
 The .env file appended to is in `/var/app/staging` as in predeploy we haven't moved our latest files to `/var/app/current` yet.
 
-For each secret the ELB EC2 role needs the secretsmanger:GetSecretValue permission.
+For each secret the EB EC2 role needs the secretsmanger:GetSecretValue permission.
 
 ### Nginx Proxy
 Elastic Beanstalk uses an Nginx proxy server for the app.
@@ -79,7 +79,7 @@ In `elastic-beanstalk/.platform/nginx` is the configuration. Some of this config
 
 By default, the server only accepts connections on port 80 for the SSL certification ACME challenge and redirects all other traffic to the actual https protected proxy on port 443.
 
-However, this https proxy is not initially enabled. Once the app is initially deployed and ELB has started the Nginx server, a postdeploy hook runs GetSSL to request the SSL certificate from Let's Encrypt if it's not present or expiring automatically. Afterwards, the Nginx config is populated with a snippet containing the https proxy server using the SSL certs and Nginx is restarted.
+However, this https proxy is not initially enabled. Once the app is initially deployed and EB has started the Nginx server, a postdeploy hook runs GetSSL to request the SSL certificate from Let's Encrypt if it's not present or expiring automatically. Afterwards, the Nginx config is populated with a snippet containing the https proxy server using the SSL certs and Nginx is restarted.
 
 #### SSL Certification
 [GetSSL](https://github.com/srvrco/getssl) is used to request free SSL certificates from [Let's Encrypt.](https://letsencrypt.org/)
@@ -97,11 +97,11 @@ This is because getssl checks whether the server is now using that certificate a
 ### Servicing the EC2 Instance
 If you SSH into the EC2 instance, here are some useful directories to know.
 
-`/var/app/current` - Where ELB deploys the app's docker-compose.yml and .env file.  
+`/var/app/current` - Where EB deploys the app's docker-compose.yml and .env file.  
 Note that while predeploy hooks are running the latest version will be in `/var/app/staging`.  
 `/etc/nginx` - Nginx configuration.  
 `/root/.getssl` - GetSSL configuration.  
-`/dev/sdh` - Database's EBS Volume device. Note that this is actually a symlink to a device ELB makes, something like `/dev/nvme0n1`.  
+`/dev/sdh` - Database's EBS Volume device. Note that this is actually a symlink to a device EB makes, something like `/dev/nvme0n1`.  
 `/data` - Mount point for the Database's EBS Volume.  
 
 #### Accessing the MySQL Database
