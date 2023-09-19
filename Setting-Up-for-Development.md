@@ -31,7 +31,7 @@ Upon connecting to your dev container, it will start up a development MySQL data
 
 6. Connect to the app on your host machine at _localhost:5173_.
 
-## Pushing Commits & Continuous Delivery
+## Pushing commits & continuous delivery
 As this app and repo are set up for CD, you should be aware of the basic setup and processes that will occur when pushing to the repo.
 
 If the cloud infrastructure for the app isn't set up, you'll need to follow the instructions in [[Setting Up the CD & Cloud Infrastructure]] to configure it first.
@@ -70,7 +70,7 @@ Open the SQLTools tab on the left in VS Code and select the dev-db connection. I
 
 The `.vscode/useful_queries` directory contains saved SQL scripts you might want to use for exploring the database.
 
-## Automated Testing
+## Automated testing
 The app has basic testing for the frontend with Vitest and React Testing Library.
 
 1. Make sure the database is initialized with `First Time DB Setup` or other commands listed above.
