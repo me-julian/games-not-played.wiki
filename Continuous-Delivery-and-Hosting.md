@@ -1,6 +1,6 @@
 Here you'll find information on how the continuous delivery and hosting works and how to use it.
 
-If you want more information on how to configure and set up the infrastructure that makes this possible, see [[Setting Up The Infrastructure for Continuous Delivery]].
+If you want more information on how to configure and set up the infrastructure that makes this possible, see [[Setting Up the Infrastructure for Continuous Delivery]].
 
 #### Overview of the CD automation workflow
 1. Changes are pushed to the repository
