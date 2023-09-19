@@ -36,8 +36,26 @@ The app mostly uses defaults created through the Environment creation wizard in 
 - **Platform Software**: Nginx Proxy server; Log streaming deactivated
 - **Platform Software Environment Properties**: Can be left blank at this stage, but [[ see here | Continuous Delivery and Hosting#Environment Variables ]]
 
+#### Availability Zones
+Availability zones allow the app to be hosted in one of a number of "zones" within the same region. By default ELB will seem to choose one by random.
+
+Due to Elastic Block Storage volumes being locked to one availability zone, we force the app to deploy to the same availability zone in the ebextensions configuration. Note that this is a compromise for simplicity as our app has no backup if the chosen zone goes down.
+
+Include the following in elastic-beanstalk/.ebextensions/elastic-beanstalk.config.
+>   option_settings:  
+>   &ensp; aws:autoscaling:asg:  
+>   &ensp;&ensp; Custom Availability Zones: us-east-2a  
+
 ### EC2/EBS
-You'll need to create the database volume manually. This app currently uses a 10gb gp3 type EBS volume with default/minimum IOPS/Throughput settings. If you ever create a new volume, make sure to update the DATA_VOLUME_ID environment variable in Elastic Beanstalk.
+The app requires one EBS volume for the database which must be created manually.
+
+- **Volume type**: General Purpose SSD (gp3)
+- **Size (GiB)**: 10
+- **IOPS**: 3000 (Default/Minimum)
+- **Throughput (MiB/s)**: 125 (Default/Minimum)
+- **Availability Zone**: [Match to app](#availability-zones) (currently us-east-2a)
+
+If you ever create a new volume, make sure to update the DATA_VOLUME_ID environment variable in Elastic Beanstalk.
 
 ### VPC
 Using the default VPC when you set up Elastic Beanstalk should be fine. However, you'll need to create a security group for your EC2 instance (app) in order to open ports to the internet.
