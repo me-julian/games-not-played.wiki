@@ -5,10 +5,10 @@
 - [Elastic Beanstalk](https://docs.aws.amazon.com/elastic-beanstalk/) (EB/ELB)  
     Services managed by Elastic Beanstalk:
     - [Elastic Compute Cloud](https://docs.aws.amazon.com/ec2/) (EC2)
-    - [Elastic Block Storage](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html) (EBS)
     - [Simple Storage Service](https://docs.aws.amazon.com/s3/) (S3)
     - [Virtual Private Cloud](https://docs.aws.amazon.com/vpc/) (VPC)
     - [CloudWatch](https://docs.aws.amazon.com/cloudwatch/)
+- [Elastic Block Storage](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html) (EBS)
 - [Elastic Container Registry](https://docs.aws.amazon.com/ecr/) (ECR)
 - [Secrets Manager](https://docs.aws.amazon.com/secretsmanager/)
 - [Identity and Access Management](https://docs.aws.amazon.com/iam/) (IAM)
