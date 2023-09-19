@@ -12,6 +12,13 @@ Windows users should also ensure [WSL2](https://docs.docker.com/desktop/windows/
 
 More info on ensuring your Docker installation is compatible with VS Code dev containers can be found [here](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
 
+## Continuous Delivery
+As this app and repo are set up for CD, you should be aware of the basic setup and processes that will occur when pushing changes.
+
+If the cloud infrastructure for the app isn't set up, you'll need to follow the instructions in [[Setting Up the CD & Cloud Infrastructure]] to configure it first.
+
+Even if the infrastructure is available, you should be aware of the state of the Elastic Beanstalk application and its configuration. Familiarize yourself with [[Continuous Delivery and Hosting]].
+
 ## Configuring the development environment
 1. Ensure you've installed the above prerequisites and your form of Docker is running.
 
