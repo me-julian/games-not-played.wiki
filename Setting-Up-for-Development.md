@@ -25,7 +25,8 @@ Upon connecting to your dev container, it will start up a development MySQL data
 4. Use `CTRL+SHIFT+P` and select `Tasks: Run Task`, `First Time Setup` to create and migrate the database.
 
 5. Setup development .env variables
-    - Copy the .env.empty file to .env, then add your RAWG API token to the RAWG_API_TOKEN variable (not publicly available, request it or make your own).
+    - Copy the `.devcontainer/.env.empty` file to .env, then add your RAWG API token to the RAWG_API_TOKEN variable (not publicly available, request it or make your own).
+    - Use `CTRL+SHIFT+P` and select `Dev Containers: Rebuild Container` to apply the change.
 
 5. Use `CTRL+SHIFT+P` and select `Tasks: Run Task`, `Dev` to start the client and api. You're now ready to start developing.
 
