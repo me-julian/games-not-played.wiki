@@ -75,7 +75,7 @@ The app has basic testing for the frontend with Vitest and React Testing Library
 
 1. Make sure the database is initialized with `First Time DB Setup` or other commands listed above.
 
-2. If the API server isn't running, start it by hitting `CTRL+SHIFT+P` and selecting `Tasks: Run Task`, then `Start Server` or `Dev` (if you want to start Vite as well)
+2. If the API server isn't running, start it by hitting `CTRL+SHIFT+P` and selecting `Tasks: Run Task`, then `Start API` or `Dev` (if you want to start Vite as well)
 
 3. Hit `CTRL+SHIFT+P` and select `Tasks: Run Task`, `Test`.
     - This will clear the database, seed it with test data and run automated testing.
