@@ -18,19 +18,22 @@ More info on ensuring your Docker installation is compatible with VS Code dev co
 2. Start VS Code.
 
 3. Clone the repository
-    - Use `CTRL+SHIFT+P` and select the task `Dev Containers: Clone Repository in Named Container Volume`. The repository will cloned into a Linux volume for the dev container to use which should be faster for Windows and macOS users.
+    - Use `CTRL+SHIFT+P` and select the task `Dev Containers: Clone Repository in Named Container Volume` and follow the instructions to clone this repo. 
+    - This will error as the .env file is not available. Accept the option to reopen in a recover container.
 
-Upon connecting to your dev container, it will start up a development MySQL database in Docker for you.
-
-4. Use `CTRL+SHIFT+P` and select `Tasks: Run Task`, `First Time Setup` to create and migrate the database.
-
-5. Setup development .env variables
+4. Setup development .env variables
     - Copy the `.devcontainer/.env.empty` file to .env, then add your RAWG API token to the RAWG_API_TOKEN variable (not publicly available, request it or make your own).
     - Use `CTRL+SHIFT+P` and select `Dev Containers: Rebuild Container` to apply the change.
 
-5. Use `CTRL+SHIFT+P` and select `Tasks: Run Task`, `Dev` to start the client and api. You're now ready to start developing.
+The repository will cloned into a Linux volume for the dev container to use which should be faster for Windows and macOS users.
 
-6. Connect to the app on your host machine at _localhost:5173_.
+Upon connecting to your dev container, it will start up a development MySQL database in Docker for you.
+
+5. Use `CTRL+SHIFT+P` and select `Tasks: Run Task`, `First Time DB Setup` to create and migrate the database.
+
+6. Use `CTRL+SHIFT+P` and select `Tasks: Run Task`, `Dev` to start the client and api. You're now ready to start developing.
+
+7. Connect to the app on your host machine at _localhost:5173_.
 
 ## Pushing commits & continuous delivery
 As this app and repo are set up for CD, you should be aware of the basic setup and processes that will occur when pushing to the repo.
