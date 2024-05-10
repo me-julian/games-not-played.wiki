@@ -115,7 +115,7 @@ Find the MySQL root password. It should be generated when the container is creat
 Enter the MySQL container.  
 `docker exec -it db /bin/sh`  
 Log in to the MySQL CLI.  
-`mysql -u root -p${rootpassword}`  
+`mysql -u gamesnotplayed_worker -p`, enter password when prompted. 
 
 ## Environment Variables
 
