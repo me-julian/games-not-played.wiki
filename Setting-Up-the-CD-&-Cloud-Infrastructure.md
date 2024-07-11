@@ -30,7 +30,7 @@ The app mostly uses defaults created through the Environment creation wizard in 
 - **Capacity**: Single instance; On-Demand instance; arm64 Architecture; t4g.micro Instance type
 - **Health reporting**: Basic
 - **Managed platform updates**: Deactivated
-- **Platform Software**: Nginx Proxy server; Log streaming deactivated
+- **Platform Software**: Nginx Proxy server; Log streaming enabled (default retention of 7 days and keep after terminating environment)
 - **Platform Software Environment Properties**: Can be left blank at this stage, but [[ see here | Continuous Delivery and Hosting#Environment Variables ]]
 
 #### Availability Zones
