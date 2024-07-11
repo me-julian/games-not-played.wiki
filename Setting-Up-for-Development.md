@@ -19,7 +19,7 @@ More info on ensuring your Docker installation is compatible with VS Code dev co
 
 3. Clone the repository
     - Use `CTRL+SHIFT+P` and select the task `Dev Containers: Clone Repository in Named Container Volume` and follow the instructions to clone this repo. 
-    - This will error as the .env file is not available. Accept the option to reopen in a recover container.
+    - This will error as the .env file is not available. Accept the option to reopen in a recovery container.
 
 4. Setup development .env variables
     - Copy the `.devcontainer/.env.empty` file to .env, then add your RAWG API token to the RAWG_API_TOKEN variable (not publicly available, request it or make your own).
