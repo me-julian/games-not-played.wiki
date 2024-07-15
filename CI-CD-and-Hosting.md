@@ -30,20 +30,23 @@ If you want more information on how to configure and set up the infrastructure t
     - Validate/Request SSL Certificate
     - Enable HTTPS proxy server with up-to-date certs, restart Nginx
 
-## Initializing or Rebuilding the App
-Elastic Beanstalk will take care of updating the app when you push a new version through Github Actions. It will also rebuild the app on changing configuration such as environment variables.
+## Rebuilding or Deploying the app for the first time
 
-However, you may come across some of these situations:
-- **You're deploying the app for the first time.**
-- Github Actions deployment failing due to breaking changes in the app configuration.
-- Elastic Beanstalk's deployment fails and it reverts to a previous version.
-- Changes of certain EB environment variables or secrets.
-- You need to update the Platform version.
-- You want to rebuild the environment/EC2 instance for some other reason.
+You won't want to use the basic **CI build and deploy** Github Actions workflow to deploy the app if you're:
+- Setting up the app for the first time
+- Recreating the EB environment
+- Deploying with a fresh Elastic Block Storage volume for the database
 
-In any of these situations you may need or want to manually update the app with the latest package so your app is up to date and Github Actions will work properly.
+This is primarily because that workflow includes running migrations against the database and will fail if it isn't already available, as it won't be in those situations.
 
-1. The first step will be to push your changes to the repo or run the **Build latest app version** workflow in Github Actions.
+In this case, use the **Manual deployment to fresh EB app** which will build and deploy without running migrations. You may then want to manually run **Deploy updated app to AWS** in order to run the migrations afterwards.
+
+## Manually uploading an app version
+Elastic Beanstalk will take care of updating the app when you push a new version through Github Actions. It will also rebuild the app on changing configuration such as environment variables. As described above you can also use a special workflow for fresh deployments.
+
+However, if you're having issues with Github Actions you may want to try uploading an application version without using Github Actions at all. In that case you can follow these instructions:
+
+1. Push your changes to the repo or run the **Build** workflow in Github Actions.
 2. Once you've built the version of the app you need to deploy, go to that run in Github Actions and download **eb-app-package** from the artifacts section at the bottom.
 3. Extract **eb-app-package.zip** in order to gain access to **games-not-played.zip** inside. Keep this file zipped.
 4. Go to the Elastic Beanstalk environment and select **Upload and deploy**.
