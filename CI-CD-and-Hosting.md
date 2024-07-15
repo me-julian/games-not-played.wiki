@@ -125,7 +125,7 @@ Log in to the MySQL CLI.
 ## Environment Variables
 
 ### AWS Elastic Beanstalk
-WARNING: If changing any env vars/secrets in Elastic Beanstalk, make sure you check for corresponding Github values below and update them.
+> If changing any env vars/secrets in Elastic Beanstalk, make sure you check for corresponding Github values below and update them.
 
 #### Environment Properties
 - APP_DOMAIN - DNS name of the app.
