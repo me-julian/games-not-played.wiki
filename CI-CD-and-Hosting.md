@@ -10,7 +10,7 @@ We use Github Actions to build and deploy our code on commit and deploy it to AW
 
 Elastic Beanstalk further is customized during its deployment process with shell scripts to automate attachment of the database volume, generate SSL certifications, and generally assist in the deployment process with configuration.
 
-### Outline of the CI workflow
+### Outline of the CI pipeline
 1. Changes are pushed to the repository
 2. Github Actions
     1. Build Job
