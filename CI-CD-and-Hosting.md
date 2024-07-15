@@ -2,7 +2,15 @@ Here you'll find information on how the CI/CD and hosting works and how to use i
 
 If you want more information on how to configure and set up the infrastructure that makes this possible, see [[Setting Up the CI/CD & Cloud Infrastructure]].
 
-#### Overview of the CI automation workflow
+## Overview of the app hosting strategy
+
+This application is built for trunk-based development and continuous integration to a single production environment.
+
+We use Github Actions to build and deploy our code on commit and deploy it to AWS Elastic Beanstalk using Docker Compose, a platform for managed EC2 applications.
+
+Elastic Beanstalk further is customized during its deployment process with shell scripts to automate attachment of the database volume, generate SSL certifications, and generally assist in the deployment process with configuration.
+
+### Outline of the CI workflow
 1. Changes are pushed to the repository
 2. Github Actions
     1. Build Job
@@ -10,25 +18,25 @@ If you want more information on how to configure and set up the infrastructure t
     - Build the app code
     - Package the EB application including EB config and static client files
     - Package database migrations
-    - Build the api code into an image in AWS Elastic Container Registry
+    - Build the api code into a Docker image in AWS Elastic Container Registry
     2. Deploy Job
     - Retrieve packages from the Build job
     - Run migrations against the database in AWS
     - Deploy the EB app package to AWS Elastic Beanstalk
         - Upload config to AWS S3 Storage
-        - Create and start attempted deployment of new version
+        - Create and start attempted deployment of the new version
 3. AWS Elastic Beanstalk Deployment
     1. Extract new app package into staging directory on the app's EC2 instance
-    2. Run EB predeploy hooks
+    2. Run EB prebuild/deploy hooks
+    - Retrieve secrets and environment variables and append to the app .env file
     - Mount Elastic Block Storage database volume to the instance
     - Update Nginx config files with environment variables, copy that and static web files to correct directories
-    - Retrieve secrets from AWS Secret Manager and append to app .env file
-    3. Deploy app 
-    - Extract app into deployment directory and start docker compose
-    - Start Nginx server for SSL ACME challenge
+    - Start nginx proxy
+    3. Deploy app
+    - Move app into deployment directory and start with Docker Compose
     4. Run EB postdeploy hooks
     - Validate/Request SSL Certificate
-    - Enable HTTPS proxy server with up-to-date certs, restart Nginx
+    - Enable HTTPS on the proxy server with up-to-date certs, restart Nginx
 
 ## Rebuilding or Deploying the app for the first time
 
