@@ -41,7 +41,7 @@ This is primarily because that workflow includes running migrations against the 
 
 > **Make sure the DATA_VOLUME_ID property in the EB environment correct.**
 
-In this case, use the **Manual deployment to fresh EB app** which will build and deploy without running migrations. You may then want to manually run **Deploy updated app to AWS** in order to run the migrations afterwards.
+In this case, use the **Manual deployment to fresh EB app** Github Actions workflow which will build and deploy without running migrations. You may want to manually run **Deploy updated app to AWS** in order to run the migrations afterwards.
 
 ## Manually uploading an app version
 Elastic Beanstalk will take care of updating the app when you push a new version through Github Actions. It will also rebuild the app on changing configuration such as environment variables. As described above you can also use a special workflow for fresh deployments.
