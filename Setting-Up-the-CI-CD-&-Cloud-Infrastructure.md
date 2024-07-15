@@ -73,6 +73,15 @@ Assign the security group to your app's instance in EC2.
 ### ECR
 A repository must be created for the app. Create and name a new repository with private visibility and leave the rest default.
 
+### Secrets Manager
+
+There are three secrets used by the app:
+- games-not-played-rawg-api-token
+- games-not-played-mysql-worker-password
+- games-not-played-jwt-secret
+
+Create secrets with these names and remember to [[ set the environment variables to retrieve them. | CI/CD and Hosting#Environment Variables ]]
+
 ### IAM
 #### Setting up a role for Github Actions
 In order for Github Actions to be able to authenticate with AWS and interface with your services, you'll need to setup an AWS OpenID Identity Provider for the repo. [See Docs](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services)
