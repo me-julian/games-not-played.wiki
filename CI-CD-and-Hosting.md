@@ -1,8 +1,8 @@
-Here you'll find information on how the continuous delivery and hosting works and how to use it.
+Here you'll find information on how the CI/CD and hosting works and how to use it.
 
-If you want more information on how to configure and set up the infrastructure that makes this possible, see [[Setting Up the CD & Cloud Infrastructure]].
+If you want more information on how to configure and set up the infrastructure that makes this possible, see [[Setting Up the CI/CD & Cloud Infrastructure]].
 
-#### Overview of the CD automation workflow
+#### Overview of the CI automation workflow
 1. Changes are pushed to the repository
 2. Github Actions
     1. Build Job
