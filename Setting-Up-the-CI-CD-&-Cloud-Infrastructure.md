@@ -19,6 +19,8 @@
 The app mostly uses defaults created through the Environment creation wizard in AWS.
 
 - **Environment Tier**: Web server environment
+- **Environment name**: games-not-played-env
+- **Domain**: games-not-played
 - **Platform**: Managed; Docker.
 - **Platform Branch**: Docker running on 64bit Amazon Linux 2023
 - **Platform Version**: 4.0.*
