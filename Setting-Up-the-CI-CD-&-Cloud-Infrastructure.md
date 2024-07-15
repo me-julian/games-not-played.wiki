@@ -33,7 +33,7 @@ The app mostly uses defaults created through the Environment creation wizard in 
 - **Health reporting**: Basic
 - **Managed platform updates**: Deactivated
 - **Platform Software**: Nginx Proxy server; Log streaming enabled (default retention of 7 days and keep after terminating environment)
-- **Platform Software Environment Properties**: Can be left blank at this stage, but [[ see here | Continuous Delivery and Hosting#Environment Variables ]]
+- **Platform Software Environment Properties**: Can be left blank at this stage, but [[ see here | CI/CD and Hosting#Environment Variables ]]
 
 #### Availability Zones
 Availability zones allow the app to be hosted in one of a number of "zones" within the same region. By default EB will seem to choose one by random.
