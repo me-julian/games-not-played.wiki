@@ -39,6 +39,8 @@ You won't want to use the basic **CI build and deploy** Github Actions workflow 
 
 This is primarily because that workflow includes running migrations against the database and will fail if it isn't already available, as it won't be in those situations.
 
+> **Make sure the DATA_VOLUME_ID property in the EB environment correct.**
+
 In this case, use the **Manual deployment to fresh EB app** which will build and deploy without running migrations. You may then want to manually run **Deploy updated app to AWS** in order to run the migrations afterwards.
 
 ## Manually uploading an app version
