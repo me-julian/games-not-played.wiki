@@ -17,8 +17,19 @@
 
 ### Overview of Steps
 1. Setup AWS
-  1. Create an AWS Account for the app
-  2. Create required custom IAM roles
+    Base Infrastructure
+    1. Create an AWS Account for the app
+    2. Create required custom IAM roles
+    3. Create Secrets
+    4. Create a security group for the app to allow required inbound traffic
+    5. Create an ECR repository for the app images
+    App Config and Resources
+    6. Create an EBS volume in the availability zone you will host the app (us-east-2a)
+    7. Create your Elastic Beanstalk environment
+2. Setup Github Actions
+    1. Setup AWS OpenID Identity Provider
+    2. Add environment variables/secrets to repository
+    3. Run commit CI or manual fresh deploy workflows to deploy the app
 
 ### Elastic Beanstalk
 #### Environment Configuration
@@ -34,7 +45,7 @@ The app mostly uses defaults created through the Environment creation wizard in 
 - **Service Access**: Create and use new service role + EC2 instance profile and ed25519 key pair
 - **VPC**: Default ( _ )
 - **Database**: None
-- **Instance metadata service (IMDS)**: IMDSv1 Deactivated; Accept default security groups but remember to create the custom one in [VPC](#VPC) later
+- **Instance metadata service (IMDS)**: IMDSv1 Deactivated; Select the custom security group you created in [VPC](#VPC)
 - **Capacity**: Single instance; On-Demand instance; arm64 Architecture; t4g.micro Instance type
 - **Health reporting**: Basic
 - **Managed platform updates**: Deactivated
@@ -74,7 +85,7 @@ For each select the predefined "Type" listed below and allow on "Anywhere-IPv4" 
 
 In outbound rules you can allow all traffic.
 
-Assign the security group to your app's instance in EC2.
+Assign the security group to your app's instance in EC2 if you didn't already assign it in Elastic Beanstalk's environment configuration.
 
 ### ECR
 A repository must be created for the app. Create and name a new repository with private visibility and leave the rest default.
