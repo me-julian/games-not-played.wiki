@@ -13,8 +13,6 @@
 - [Secrets Manager](https://docs.aws.amazon.com/secretsmanager/)
 - [Identity and Access Management](https://docs.aws.amazon.com/iam/) (IAM)
 
-## AWS
-
 ### Overview of Steps
 1. Setup AWS
     Base Infrastructure
@@ -30,6 +28,8 @@
     1. Setup AWS OpenID Identity Provider
     2. Add environment variables/secrets to repository
     3. Run commit CI or manual fresh deploy workflows to deploy the app
+
+## AWS
 
 ### Elastic Beanstalk
 #### Environment Configuration
