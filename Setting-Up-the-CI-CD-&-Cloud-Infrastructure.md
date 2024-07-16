@@ -14,6 +14,12 @@
 - [Identity and Access Management](https://docs.aws.amazon.com/iam/) (IAM)
 
 ## AWS
+
+### Overview of Steps
+1. Setup AWS
+  1. Create an AWS Account for the app
+  2. Create required custom IAM roles
+
 ### Elastic Beanstalk
 #### Environment Configuration
 The app mostly uses defaults created through the Environment creation wizard in AWS.
