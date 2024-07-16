@@ -15,13 +15,11 @@
 
 ### Overview of Steps
 1. Setup AWS
-    Base Infrastructure
     1. Create an AWS Account for the app
     2. Create required custom IAM roles
     3. Create Secrets
     4. Create a security group for the app to allow required inbound traffic
     5. Create an ECR repository for the app images
-    App Config and Resources
     6. Create an EBS volume in the availability zone you will host the app (us-east-2a)
     7. Create your Elastic Beanstalk environment
 2. Setup Github Actions
