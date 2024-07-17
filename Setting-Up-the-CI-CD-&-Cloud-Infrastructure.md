@@ -14,18 +14,23 @@
 - [Identity and Access Management](https://docs.aws.amazon.com/iam/) (IAM)
 
 ### Overview of Steps
-1. Setup AWS
+1. AWS Pre-deployment
     1. Create an AWS Account for the app
     2. Create required custom IAM roles
     3. Create Secrets
     4. Create a security group for the app to allow required inbound traffic
     5. Create an ECR repository for the app images
     6. Create an EBS volume in the availability zone you will host the app (us-east-2a)
-    7. Create your Elastic Beanstalk environment
 2. Setup Github Actions
     1. Setup AWS OpenID Identity Provider
     2. Add environment variables/secrets to repository
-    3. Run commit CI or manual fresh deploy workflows to deploy the app
+3. Build the app
+   1. Run the *Build* Github Actions workflow to build the Elastic Beanstalk app package and ECR api image
+   2. Download the eb-package.zip artifact from the workflow run
+   3. Extract it so you have games-not-played.zip
+4. AWS Deployment
+    7. Launch your Elastic Beanstalk environment using the app build
+    3. Run *CI build and deploy* to migrate the database
 
 ## AWS
 
