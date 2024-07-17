@@ -64,7 +64,9 @@ Due to Elastic Block Storage volumes being locked to one availability zone, we f
 Include the following in elastic-beanstalk/.ebextensions/elastic-beanstalk.config.
 >   option_settings:  
 >   &ensp; aws:autoscaling:asg:  
->   &ensp;&ensp; Custom Availability Zones: us-east-2a  
+>   &ensp;&ensp; Custom Availability Zones: us-east-2a
+
+This is also the reason you should launch your EB environment with the actual app instead of a sample application, as the sample application doesn't include this configuration. Unfortunately, there doesn't seem to be a way to put this configuration in the EB environment config.
 
 ### EC2/EBS
 The app requires one EBS volume for the database which must be created manually.
