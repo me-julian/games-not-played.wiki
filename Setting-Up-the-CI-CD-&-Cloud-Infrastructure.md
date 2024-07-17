@@ -44,7 +44,7 @@ The app mostly uses defaults created through the Environment creation wizard in 
 - **Platform**: Managed; Docker.
 - **Platform Branch**: Docker running on 64bit Amazon Linux 2023
 - **Platform Version**: 4.0.*
-- **Application Code**: Sample application (deploy real app afterwards via Github or manual upload)
+- **Application Code**: Use "Upload your code" or "Existing version" with the latest games-not-played.zip app config.
 - **Configuration Presets**: Single instance (free tier eligible)
 - **Service Access**: Create and use new service role + EC2 instance profile and ed25519 key pair
 - **VPC**: Default ( _ )
