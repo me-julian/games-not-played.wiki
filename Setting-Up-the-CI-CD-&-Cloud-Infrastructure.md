@@ -82,12 +82,15 @@ If you ever create a new volume, make sure to update the DATA_VOLUME_ID environm
 ### VPC
 Using the default VPC when you set up Elastic Beanstalk should be fine. However, you'll need to create a security group for your EC2 instance (app) in order to open ports to the internet.
 
-Create a new security group for the app (games-not-played) and add four inbound rules.
+Create a new security group for the app (games-not-played) and add the following inbound rules.
 For each select the predefined "Type" listed below and allow on "Anywhere-IPv4" for source (0.0.0.0/0) to allow all incoming traffic on that port.
 - MySQL/Aurora (Port 3306)
 - SSH (Port 22)
 - HTTP (Port 80)
 - HTTPS (Port 443)
+- Custom UDP (Port 123)
+
+I haven't had issues without adding the Port 123 rule, but [this doc](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/vpc.html) mentions not including it could cause issues, so I've added it to be safe.
 
 In outbound rules you can allow all traffic.
 
