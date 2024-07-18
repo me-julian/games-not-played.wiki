@@ -80,7 +80,7 @@ The app requires one EBS volume for the database which must be created manually.
 If you ever create a new volume, make sure to update the DATA_VOLUME_ID environment variable in Elastic Beanstalk.
 
 ### VPC
-Using the default VPC when you set up Elastic Beanstalk should be fine. However, you'll need to create a security group for your EC2 instance (app) in order to open ports to the internet.
+Using the default VPC when you set up Elastic Beanstalk should be fine. However, you'll need to create a security group for your EC2 instance in order to open ports to the internet.
 
 Create a new security group for the app (games-not-played) and add the following inbound rules.
 For each select the predefined "Type" listed below and allow on "Anywhere-IPv4" for source (0.0.0.0/0) to allow all incoming traffic on that port.
@@ -93,8 +93,6 @@ For each select the predefined "Type" listed below and allow on "Anywhere-IPv4" 
 I haven't had issues without adding the Port 123 rule, but [this doc](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/vpc.html) mentions not including it could cause issues, so I've added it to be safe.
 
 In outbound rules you can allow all traffic.
-
-Assign the security group to your app's instance in EC2 if you didn't already assign it in Elastic Beanstalk's environment configuration.
 
 ### ECR
 A repository must be created for the app. Create new repository named "games-not-played-api" with private visibility and leave the rest default. The name is hardcoded into the **Build** Github Workflow to populate the latest version in the Docker Compose file, so the name needs to match.
