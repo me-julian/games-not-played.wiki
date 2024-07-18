@@ -97,7 +97,7 @@ In outbound rules you can allow all traffic.
 Assign the security group to your app's instance in EC2 if you didn't already assign it in Elastic Beanstalk's environment configuration.
 
 ### ECR
-A repository must be created for the app. Create and name a new repository with private visibility and leave the rest default.
+A repository must be created for the app. Create new repository named "games-not-played-api" with private visibility and leave the rest default. The name is hardcoded into the **Build** Github Workflow to populate the latest version in the Docker Compose file, so the name needs to match.
 
 ### Secrets Manager
 
