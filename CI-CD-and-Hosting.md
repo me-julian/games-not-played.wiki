@@ -114,7 +114,6 @@ If you SSH into the EC2 instance, here are some useful directories to know.
 
 `/var/app/current` - When deploying (running docker compose after prebuild and predeploy hooks) EB copies the app from staging to current. You'll find the docker compose file and .env here.  
 `/var/app/staging` - This is where EB initially extracts the app package (games-not-played.zip) before deployment. Any operations on app files need to be made here during prebuild and predeploy hooks.  
-Note that while predeploy hooks are running the latest version will be in `/var/app/staging`.  
 `/www/gamesnotplayed.mejulian.dev` - Location of the ACME challenge and static web files.  
 `/etc/nginx` - Nginx configuration.  
 `/root/.getssl` - GetSSL configuration.  
