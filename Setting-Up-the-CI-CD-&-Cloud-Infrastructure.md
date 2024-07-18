@@ -29,8 +29,8 @@
    2. Download the eb-package.zip artifact from the workflow run
    3. Extract it so you have games-not-played.zip
 4. AWS Deployment
-    7. Launch your Elastic Beanstalk environment using the app build
-    3. Run *CI build and deploy* to migrate the database
+    1. Launch your Elastic Beanstalk environment using the app build
+    2. Run *CI build and deploy* to migrate the database
 
 ## AWS
 
