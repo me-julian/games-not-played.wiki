@@ -118,7 +118,8 @@ Note that while predeploy hooks are running the latest version will be in `/var/
 `/etc/nginx` - Nginx configuration.  
 `/root/.getssl` - GetSSL configuration.  
 `/dev/sdh` - Database's EBS Volume device. Note that this is actually a symlink to a device EB makes, something like `/dev/nvme0n1`.  
-`/data` - Mount point for the Database's EBS Volume.  
+`/data` - Mount point for the Database's EBS Volume.
+`/var/spool/cron/root` Crontab file for automated SSL re-certification
 
 #### Accessing the MySQL Database
 Go to the app location.  
