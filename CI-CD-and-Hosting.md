@@ -38,23 +38,9 @@ Elastic Beanstalk further is customized during its deployment process with shell
     - Validate/Request SSL Certificate
     - Enable HTTPS on the proxy server with up-to-date certs, restart Nginx
 
-## Rebuilding or Deploying the app for the first time
-
-You won't want to use the basic **CI build and deploy** Github Actions workflow to deploy the app if you're:
-- Setting up the app for the first time
-- Recreating the EB environment
-- Deploying with a fresh Elastic Block Storage volume for the database
-
-This is primarily because that workflow includes running migrations against the database and will fail if it isn't already available, as it won't be in those situations.
-
-> **Make sure the DATA_VOLUME_ID property in the EB environment correct.**
-
-In this case, use the **Manual deployment to fresh EB app** Github Actions workflow which will build and deploy without running migrations. You may want to manually run **Deploy updated app to AWS** in order to run the migrations afterwards.
-
 ## Manually uploading an app version
-Elastic Beanstalk will take care of updating the app when you push a new version through Github Actions. It will also rebuild the app on changing configuration such as environment variables. As described above you can also use a special workflow for fresh deployments.
 
-However, if you're having issues with Github Actions you may want to try uploading an application version without using Github Actions at all. In that case you can follow these instructions:
+If you're deploying the app for the first time or having issues with Github Actions, you can deploy the app manually. In that case you can follow these instructions:
 
 1. Push your changes to the repo or run the **Build** workflow in Github Actions.
 2. Once you've built the version of the app you need to deploy, go to that run in Github Actions and download **eb-app-package** from the artifacts section at the bottom.
@@ -62,6 +48,14 @@ However, if you're having issues with Github Actions you may want to try uploadi
 4. Go to the Elastic Beanstalk environment and select **Upload and deploy**.
 5. Upload **games-not-played.zip** and apply a label. The convention is "games-not-played-YYYY-MM-DD-HH-mm-ss".
 6. Hopefully EB is able to deploy your app successfully and you can run the full **Build and Deploy** workflow in Github Actions if needed, e.g. for database migrations.
+
+## Migrating the database
+
+When you run the usual *CI and deploy* workflow it'll migrate the database automatically.
+
+However, if you're using a new EBS volume and you've deployed the app manually, the database won't have been migrated yet. Once the environment is successfully up and the database is available, manually run the *CI build and deploy* workflow to run the initial migration.
+
+> **Make sure the DATA_VOLUME_ID property in the EB environment correct.**
 
 ## Amazon Web Services
 ### Elastic Beanstalk
