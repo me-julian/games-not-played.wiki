@@ -14,31 +14,30 @@ Elastic Beanstalk further is customized during its deployment process with shell
 1. Changes are pushed to the repository
 2. Github Actions
     1. Build Job
-    - Apply versioning based on current date and time
-    - Build the app code
-    - Package the EB application including EB config and static client files
-    - Package database migrations
-    - Build the api code into a Docker image in AWS Elastic Container Registry
+        - Apply versioning based on current date and time
+        - Build the app code
+        - Package the EB application including EB config and static client files
+        - Package database migrations
+        - Build the api code into a Docker image in AWS Elastic Container Registry
     2. Deploy Job
-    - Retrieve packages from the Build job
-    - Run migrations against the database in AWS
-    - Deploy the EB app package to AWS Elastic Beanstalk
+        - Retrieve packages from the Build job
+        - Run migrations against the database in AWS
+        - Deploy the EB app package to AWS Elastic Beanstalk
         - Upload config to AWS S3 Storage
         - Create and start attempted deployment of the new version
 3. AWS Elastic Beanstalk Deployment
     1. Extract new app package into staging directory on the app's EC2 instance
     2. Run EB prebuild/deploy hooks
-    - Create and enable a swapfile to increase instance memory bandwidth
-    - Retrieve secrets and environment variables and append to the app .env file
-    - Mount and initialize the Elastic Block Storage database volume to the instance
-    - Update Nginx config files with environment variables, copy that and static web files to correct directories
-    - Start Nginx proxy (HTTP-only, no HTTPS cert)
+        - Create and enable a swapfile to increase instance memory bandwidth
+        - Retrieve secrets and environment variables and append to the app .env file
+        - Mount and initialize the Elastic Block Storage database volume to the instance
+        - Update Nginx config files with environment variables, copy that and static web files to correct directories
+        - Start Nginx proxy (HTTP-only, no HTTPS cert)
     3. Deploy app
-    - Move app into deployment directory and start with Docker Compose
+        - Move app into deployment directory and start with Docker Compose
     4. Run EB postdeploy hooks
-    - Validate/Request SSL Certificate
-    - Insert HTTPS server snippet into the proxy server using up-to-date certs, reload Nginx proxy
-
+        - Validate/Request SSL Certificate
+        - Insert HTTPS server snippet into the proxy server using up-to-date certs, reload Nginx proxy
 ## Manually uploading an app version
 
 If you're deploying the app for the first time or having issues with Github Actions, you can deploy the app manually. In that case you can follow these instructions:
