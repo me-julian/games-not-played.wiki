@@ -49,7 +49,7 @@ If you're deploying the app for the first time or having issues with Github Acti
 5. Upload **games-not-played.zip** and apply a label. The convention is "games-not-played-YYYY-MM-DD-HH-mm-ss".
 6. Hopefully EB is able to deploy your app successfully and you can run the full **Build and Deploy** workflow in Github Actions if needed, e.g. for database migrations.
 
-## Migrating the database
+### Migrating the database
 
 When you run the usual *CI and deploy* workflow it'll migrate the database automatically.
 
