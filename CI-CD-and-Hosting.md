@@ -28,15 +28,16 @@ Elastic Beanstalk further is customized during its deployment process with shell
 3. AWS Elastic Beanstalk Deployment
     1. Extract new app package into staging directory on the app's EC2 instance
     2. Run EB prebuild/deploy hooks
+    - Create and enable a swapfile to increase instance memory bandwidth
     - Retrieve secrets and environment variables and append to the app .env file
-    - Mount Elastic Block Storage database volume to the instance
+    - Mount and initialize the Elastic Block Storage database volume to the instance
     - Update Nginx config files with environment variables, copy that and static web files to correct directories
-    - Start nginx proxy
+    - Start Nginx proxy (HTTP-only, no HTTPS cert)
     3. Deploy app
     - Move app into deployment directory and start with Docker Compose
     4. Run EB postdeploy hooks
     - Validate/Request SSL Certificate
-    - Enable HTTPS on the proxy server with up-to-date certs, restart Nginx
+    - Insert HTTPS server snippet into the proxy server using up-to-date certs, reload Nginx proxy
 
 ## Manually uploading an app version
 
