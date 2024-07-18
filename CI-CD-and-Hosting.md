@@ -112,14 +112,15 @@ This is because getssl checks whether the server is now using that certificate a
 ### Servicing the EC2 Instance
 If you SSH into the EC2 instance, here are some useful directories to know.
 
-`/var/app/current` - Where EB deploys the app's docker-compose.yml and .env file.  
+`/var/app/current` - When deploying (running docker compose after prebuild and predeploy hooks) EB copies the app from staging to current. You'll find the docker compose file and .env here.  
+`/var/app/staging` - This is where EB initially extracts the app package (games-not-played.zip) before deployment. Any operations on app files need to be made here during prebuild and predeploy hooks.  
 Note that while predeploy hooks are running the latest version will be in `/var/app/staging`.  
 `/www/gamesnotplayed.mejulian.dev` - Location of the ACME challenge and static web files.  
 `/etc/nginx` - Nginx configuration.  
 `/root/.getssl` - GetSSL configuration.  
 `/dev/sdh` - Database's EBS Volume device. Note that this is actually a symlink to a device EB makes, something like `/dev/nvme0n1`.  
 `/data` - Mount point for the Database's EBS Volume.  
-`/var/spool/cron/root` Crontab file for automated SSL re-certification
+`/var/spool/cron/root` - Crontab file for automated SSL re-certification
 
 #### Accessing the MySQL Database
 Go to the app location.  
