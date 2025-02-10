@@ -100,11 +100,11 @@ A repository must be created for the app. Create new repository named "games-not
 ### Secrets Manager
 
 There are three secrets used by the app:
-- games-not-played-rawg-api-token
-- games-not-played-mysql-worker-password
-- games-not-played-jwt-secret
+- games-not-played-rawg-api-token, with a key of "token"
+- games-not-played-mysql-worker-password, with a key of "password"
+- games-not-played-jwt-secret, with a key of "value"
 
-Create secrets with these names and remember to [[ set the environment variables | CI/CD and Hosting#Environment Variables ]] and [create the IAM access policies](#custom-policies-to-create-and-add) to retrieve them.
+Create secrets with these names and keys and remember to [[ set the environment variables | CI/CD and Hosting#Environment Variables ]] and [create the IAM access policies](#custom-policies-to-create-and-add) to retrieve them.
 
 ### IAM
 #### Setting up a role for Github Actions
