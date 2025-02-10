@@ -104,7 +104,7 @@ There are three secrets used by the app:
 - games-not-played-mysql-worker-password
 - games-not-played-jwt-secret
 
-Create secrets with these names and remember to [[ set the environment variables to retrieve them. | CI/CD and Hosting#Environment Variables ]]
+Create secrets with these names and remember to [[ set the environment variables | CI/CD and Hosting#Environment Variables ]] and [create the IAM access policies](#custom-policies-to-create-and-add) to retrieve them.
 
 ### IAM
 #### Setting up a role for Github Actions
@@ -123,17 +123,13 @@ Custom Policies to create and add:
 #### Elastic Beanstalk EC2 Service Role
 The EC2 Service Role should be pre-generated on going through the Elastic Beanstalk environment creation wizard. However, there are some custom permissions we need to assign it.
 
-Pre-Assigned Policies:
-
+##### Pre-Assigned Policies:
 1. **AWSElasticBeanstalkMulticontainerDocker**
 2. **AWSElasticBeanstalkWebTier**
 3. **AWSElasticBeanstalkWorkerTier**
-
-AWS Policies to add:
-
+##### AWS Policies to add:
 1. **AmazonEC2ContainerRegistryReadOnly** - Allow Docker Compose to retrieve the app's image. 
-
-Custom Policies to create and add:
+##### Custom Policies to create and add:
 1. **EC2AttachDetachVolumes** - Allow the instance to check and attach the database volume to itself.
 Create a custom policy giving access to the following actions on EC2:  
     - "ec2:AttachVolume"
