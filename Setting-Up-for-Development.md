@@ -38,9 +38,9 @@ Upon connecting to your dev container, it will start up a development MySQL data
 ## Pushing commits & continuous delivery
 As this app and repo are set up for CD, you should be aware of the basic setup and processes that will occur when pushing to the repo.
 
-If the cloud infrastructure for the app isn't set up, you'll need to follow the instructions in [[Setting Up the CD & Cloud Infrastructure]] to configure it first.
+If the cloud infrastructure for the app isn't set up, you'll need to follow the instructions in [[Setting Up the CI CD & Cloud Infrastructure]] to configure it first.
 
-Even if the infrastructure is available, you should be aware of the state of the Elastic Beanstalk application and its configuration. Familiarize yourself with [[Continuous Delivery and Hosting]].
+Even if the infrastructure is available, you should be aware of the state of the Elastic Beanstalk application and its configuration. Familiarize yourself with [[CI CD and Hosting]].
 
 ## Working with your development database
 This project uses database migrations and these must be run to get the database into a usable state.
